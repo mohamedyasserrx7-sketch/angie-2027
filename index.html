@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مفاجأة 2027 لإنجي</title>
+<meta name="claude:search" content="صفحة مفاجأة رومانسية محمية بكلمة سر لاستقبال سنة 2027. شاشة قفل بباسورد أولًا، وبعد إدخال الكلمة الصحيحة تنكشف بطاقة احتفال ليلية باسم انجي مع قمر ونجوم متلألئة، قلوب طايرة، ألعاب نارية، وسيلويت مدينة مضيئة أسفل الشاشة. تشبه فيديوهات مفاجآت رأس السنة على تيك توك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night-1:#120b2e;
+    --night-2:#2a1657;
+    --gold:#f3cf7a;
+    --pink:#ff6f91;
+    --rose:#ffc9de;
+    --cream:#fff6e9;
+    --card-bg: rgba(255,255,255,0.07);
+    --card-border: rgba(255,255,255,0.18);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{
+    margin:0; min-height:100%;
+    background:
+      radial-gradient(circle at 80% 8%, rgba(243,207,122,0.18), transparent 35%),
+      radial-gradient(circle at 20% 85%, rgba(255,111,145,0.14), transparent 45%),
+      linear-gradient(170deg, var(--night-1), var(--night-2) 55%, #140a30 100%);
+    color:var(--cream);
+    font-family:'Cairo', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .stars{position:fixed; inset:0; z-index:0; pointer-events:none;}
+  .star{position:absolute; width:3px; height:3px; background:var(--cream); border-radius:50%; opacity:0.5; animation: twinkle 3.5s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:0.15; transform:scale(1);} 50%{opacity:0.9; transform:scale(1.6);}}
+  @media (prefers-reduced-motion: reduce){ .star{animation:none; opacity:0.4;} }
+
+  .moon{
+    position:fixed; top:36px; left:36px; width:64px; height:64px; border-radius:50%;
+    background: radial-gradient(circle at 35% 35%, #fff8e0, var(--gold) 70%);
+    box-shadow: 0 0 40px rgba(243,207,122,0.55);
+    z-index:0;
+  }
+
+  .skyline{position:fixed; bottom:0; left:0; right:0; height:120px; z-index:0; display:flex; align-items:flex-end; gap:6px; padding:0 4px; pointer-events:none;}
+  .bld{flex:1; background:rgba(20,12,45,0.9); border-top:1px solid rgba(255,255,255,0.05);}
+  .bld span{display:block; width:6px; height:6px; background:var(--gold); opacity:0.7; margin:10px auto 0;}
+
+  .screen{
+    position:relative; z-index:1; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: calc(env(safe-area-inset-top,0px) + 32px) 22px calc(env(safe-area-inset-bottom,0px) + 140px);
+    text-align:center;
+    transition: opacity 0.5s ease;
+  }
+  #reveal{display:none;}
+
+  /* lock screen */
+  .lock-card{
+    background:var(--card-bg); border:1px solid var(--card-border); border-radius:22px;
+    padding:30px 26px; max-width:340px; width:100%; backdrop-filter: blur(6px);
+  }
+  .lock-icon{font-size:2.4rem; margin-bottom:10px;}
+  .lock-title{font-family:'Lemonada', sans-serif; font-weight:700; font-size:1.3rem; margin:0 0 6px; color:var(--gold);}
+  .lock-sub{font-size:0.95rem; color:rgba(255,246,233,0.8); margin:0 0 20px;}
+  #pw{
+    width:100%; padding:14px 16px; border-radius:14px; border:1px solid var(--card-border);
+    background:rgba(0,0,0,0.25); color:var(--cream); font-size:1.05rem; text-align:center;
+    outline:none; margin-bottom:14px;
+  }
+  #pw::placeholder{color:rgba(255,246,233,0.4);}
+  #unlockBtn{
+    width:100%; border:none; border-radius:14px; padding:14px 16px; font-size:1.05rem; font-weight:700;
+    background:linear-gradient(90deg, var(--pink), #ff8fa3); color:#fff; cursor:pointer;
+    font-family:'Cairo', sans-serif;
+  }
+  #err{color:var(--pink); font-size:0.85rem; margin-top:12px; opacity:0; transition:opacity 0.2s ease;}
+  #err.show{opacity:1;}
+
+  /* reveal screen */
+  .year{font-size:1rem; letter-spacing:0.08em; color:var(--gold); margin-bottom:6px;}
+  .lead{font-size:1.1rem; color:rgba(255,246,233,0.9); margin:0 0 8px;}
+  .name-wrap{position:relative; width:260px; height:260px; display:flex; align-items:center; justify-content:center; margin:10px auto 20px;}
+  .name-wrap svg{position:absolute; inset:0; width:100%; height:100%; animation: spin 14s linear infinite;}
+  @media (prefers-reduced-motion: reduce){ .name-wrap svg{animation:none;} }
+  @keyframes spin{ to{ transform: rotate(360deg);} }
+  .name{font-family:'Lemonada', sans-serif; font-weight:700; font-size:3rem; color:var(--cream); z-index:1;}
+
+  .msg-card{
+    background:var(--card-bg); border:1px solid var(--card-border); border-radius:22px;
+    padding:22px 22px; max-width:360px; width:100%; backdrop-filter: blur(6px); margin-top:6px;
+  }
+  .msg-card p{font-size:1.05rem; line-height:2; margin:0; color:var(--cream);}
+  .msg-card .sign{font-family:'Lemonada', sans-serif; color:var(--rose); margin-top:10px;}
+
+  .hearts{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+  .heart{position:absolute; bottom:-30px; font-size:1.4rem; opacity:0; animation: rise 7s ease-in forwards;}
+  @keyframes rise{
+    0%{ transform:translateY(0) scale(0.8); opacity:0; }
+    10%{ opacity:0.9; }
+    90%{ opacity:0.7; }
+    100%{ transform:translateY(-100vh) scale(1.1); opacity:0; }
+  }
+
+  .fw{position:fixed; inset:0; z-index:0; pointer-events:none;}
+  .spark{position:absolute; width:4px; height:4px; border-radius:50%; background:var(--gold); opacity:0; animation: pop 1.6s ease-out forwards;}
+  @keyframes pop{
+    0%{ transform:translate(0,0) scale(1); opacity:1; }
+    100%{ transform: translate(var(--dx), var(--dy)) scale(0.2); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+<div class="skyline" id="skyline"></div>
+
+<!-- LOCK SCREEN -->
+<div class="screen" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-title">المفاجأة دي مقفولة بباسورد</div>
+    <div class="lock-sub">اكتبي الباسورد عشان تفتحيها</div>
+    <input id="pw" type="password" placeholder="الباسورد" inputmode="text" autocomplete="off">
+    <button id="unlockBtn">افتحي المفاجأة</button>
+    <div id="err">💔 الباسورد غلط، جربي تاني</div>
+  </div>
+</div>
+
+<!-- REVEAL SCREEN -->
+<div class="screen" id="reveal">
+  <div class="hearts" id="heartsField"></div>
+  <div class="fw" id="fwField"></div>
+
+  <div class="year">٢٠٢٧</div>
+  <p class="lead">كل سنة وانتِ معايا يا</p>
+  <div class="name-wrap">
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="var(--rose)" stroke-width="2" stroke-dasharray="4 8" opacity="0.7"/>
+    </svg>
+    <div class="name">انجي</div>
+  </div>
+
+  <div class="msg-card">
+    <p>
+      سنة جديدة بتيجي، وأنا مبسوط إنها هتيجي وانتِ معايا.
+      شكرًا إنك حبيبتي ودايمًا جنبي، وشكرًا على كل لحظة حلوة عدّيناها مع بعض.
+      السنة دي أتمنى نكبر فيها مع بعض أكتر، ونعدّي كل حاجة جاية إحنا الاتنين سوا.
+    </p>
+    <div class="sign">بحبك يا انجي 💛</div>
+  </div>
+</div>
+
+<script>
+  // stars
+  (function(){
+    var field = document.getElementById('stars');
+    var count = window.innerWidth < 480 ? 50 : 80;
+    for (var i=0;i<count;i++){
+      var s = document.createElement('div');
+      s.className='star';
+      s.style.left=(Math.random()*100)+'%';
+      s.style.top=(Math.random()*70)+'%';
+      s.style.animationDelay=(Math.random()*3.5)+'s';
+      field.appendChild(s);
+    }
+  })();
+
+  // skyline silhouette with lit windows
+  (function(){
+    var sky = document.getElementById('skyline');
+    var n = 14;
+    for (var i=0;i<n;i++){
+      var b = document.createElement('div');
+      b.className='bld';
+      var h = 40 + Math.random()*80;
+      b.style.height = h+'px';
+      var wins = Math.floor(h/18);
+      for (var w=0; w<wins; w++){
+        if (Math.random() > 0.4){
+          var dot = document.createElement('span');
+          dot.style.opacity = (0.3 + Math.random()*0.7).toFixed(2);
+          b.appendChild(dot);
+        }
+      }
+      sky.appendChild(b);
+    }
+  })();
+
+  // password gate
+  var PASSWORD = "love";
+  var pw = document.getElementById('pw');
+  var btn = document.getElementById('unlockBtn');
+  var err = document.getElementById('err');
+  var lockScreen = document.getElementById('lockScreen');
+  var reveal = document.getElementById('reveal');
+
+  function tryUnlock(){
+    var val = (pw.value || '').trim().toLowerCase();
+    if (val === PASSWORD){
+      lockScreen.style.display = 'none';
+      reveal.style.display = 'flex';
+      startHearts();
+      startFireworks();
+    } else {
+      err.classList.add('show');
+      setTimeout(function(){ err.classList.remove('show'); }, 2000);
+    }
+  }
+  btn.addEventListener('click', tryUnlock);
+  pw.addEventListener('keydown', function(e){ if (e.key === 'Enter') tryUnlock(); });
+
+  // floating hearts
+  var heartEmojis = ['💖','💛','💕','💗','❤️'];
+  function startHearts(){
+    var field = document.getElementById('heartsField');
+    function spawn(){
+      var h = document.createElement('div');
+      h.className='heart';
+      h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      h.style.left = (Math.random()*90+2)+'%';
+      h.style.animationDuration = (5+Math.random()*4)+'s';
+      field.appendChild(h);
+      setTimeout(function(){ h.remove(); }, 9000);
+    }
+    for (var i=0;i<6;i++){ setTimeout(spawn, i*400); }
+    setInterval(spawn, 1200);
+  }
+
+  // simple firework bursts
+  function burst(x,y){
+    var field = document.getElementById('fwField');
+    var colors = ['#f3cf7a','#ff6f91','#ffc9de','#fff6e9'];
+    for (var i=0;i<16;i++){
+      var s = document.createElement('div');
+      s.className='spark';
+      var angle = (Math.PI*2*i)/16;
+      var dist = 40 + Math.random()*40;
+      s.style.setProperty('--dx', Math.cos(angle)*dist+'px');
+      s.style.setProperty('--dy', Math.sin(angle)*dist+'px');
+      s.style.left = x+'px';
+      s.style.top = y+'px';
+      s.style.background = colors[Math.floor(Math.random()*colors.length)];
+      field.appendChild(s);
+      setTimeout(function(el){ return function(){ el.remove(); }; }(s), 1700);
+    }
+  }
+  function startFireworks(){
+    function randomBurst(){
+      var x = Math.random()*window.innerWidth;
+      var y = Math.random()*window.innerHeight*0.5 + 40;
+      burst(x,y);
+    }
+    randomBurst();
+    setTimeout(randomBurst, 500);
+    setInterval(randomBurst, 2600);
+  }
+</script>
+
+</body>
+</html>
